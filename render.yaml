@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: transcription-service
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: WHISPER_MODEL
+        value: base
+      - key: HOST
+        value: 0.0.0.0
+    healthCheckPath: /health
+
