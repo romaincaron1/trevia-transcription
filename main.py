@@ -29,7 +29,8 @@ logger = logging.getLogger(__name__)
 
 # Modèle Whisper (chargé une seule fois au démarrage)
 whisper_model = None
-MODEL_NAME = os.getenv("WHISPER_MODEL", "base")  # base, small, medium, large
+MODEL_NAME = os.getenv("WHISPER_MODEL", "tiny")  # tiny, base, small, medium, large
+# Par défaut: "tiny" (optimisé pour 512MB RAM, plan Starter Render)
 
 
 def load_whisper_model():

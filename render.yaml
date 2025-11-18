@@ -6,8 +6,12 @@ services:
     dockerContext: .
     envVars:
       - key: WHISPER_MODEL
-        value: base
+        value: tiny
       - key: HOST
         value: 0.0.0.0
+      - key: PYTHONHASHSEED
+        value: "0"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
     healthCheckPath: /health
 

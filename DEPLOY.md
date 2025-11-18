@@ -27,14 +27,19 @@ Assurez-vous que tous les fichiers suivants sont commités dans votre repository
 - **Branch**: `main` (ou la branche que vous utilisez)
 
 **Plan :**
-- Pour le modèle `base`: **Starter** (512MB RAM) minimum
-- Pour le modèle `small`: **Starter** (512MB RAM) recommandé
-- Pour les modèles plus grands: **Standard** (2GB RAM) ou plus
+- Pour le modèle `tiny`: **Starter** (512MB RAM) - recommandé pour le plan gratuit
+- Pour le modèle `base`: **Starter** (512MB RAM) - peut fonctionner mais limite
+- Pour le modèle `small` ou plus: **Standard** (2GB RAM) ou plus - payant
 
 **Variables d'environnement :**
-- `WHISPER_MODEL`: `base` (recommandé pour commencer)
+- `WHISPER_MODEL`: `tiny` (par défaut, optimisé pour 512MB RAM)
+  - `tiny`: ~75MB, ~256-512MB RAM (recommandé pour plan gratuit)
+  - `base`: ~150MB, ~512MB-1GB RAM (peut dépasser 512MB)
+  - `small`: ~500MB, ~1-2GB RAM (nécessite plan payant)
 - `HOST`: `0.0.0.0` (déjà défini dans le Dockerfile)
 - `PORT`: Automatiquement défini par Render (ne pas modifier)
+- `PYTHONHASHSEED`: `0` (optimisation mémoire)
+- `MALLOC_ARENA_MAX`: `2` (limite l'utilisation mémoire)
 
 **Health Check :**
 - Render détectera automatiquement `/health` depuis le `render.yaml`
@@ -103,9 +108,14 @@ Pour éviter l'endormissement sur le plan gratuit, vous pouvez configurer un cro
 - Vérifiez que FFmpeg est bien installé (déjà dans le Dockerfile)
 - Vérifiez que le port est correctement configuré
 
-### Erreur de mémoire
-- Utilisez un modèle plus petit (`base` au lieu de `small` ou `medium`)
-- Augmentez le plan sur Render
+### Erreur de mémoire (Out of memory)
+- **Solution immédiate** : Utilisez le modèle `tiny` au lieu de `base`
+  - Définissez `WHISPER_MODEL=tiny` dans les variables d'environnement Render
+  - Le modèle `tiny` fonctionne avec 512MB RAM (plan Starter gratuit)
+- Si vous avez besoin de plus de précision :
+  - Passez au plan **Standard** (2GB RAM) sur Render (payant)
+  - Vous pourrez alors utiliser `base` ou `small`
+- Le modèle `base` nécessite ~1GB RAM, ce qui dépasse le plan Starter (512MB)
 
 ### Service lent
 - Le modèle `base` est recommandé pour un bon équilibre
